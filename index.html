@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Настройте сборку ПК, оцените её стоимость и скачайте спецификацию. Демонстрационный каталог NEXCORE с ноутбуками, мониторами и комплектующими.">
+  <title>NEXCORE — конфигуратор ПК и демокаталог</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/phantom-hero.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4.5c0-.8.7-1.5 1.5-1.5h9c.8 0 1.5.7 1.5 1.5V21l-6-4-6 4z"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 12h9m5 0h4M3 18h2m5 0h11"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="14.5" cy="12" r="2.5"/><circle cx="7.5" cy="18" r="2.5"/></symbol>
+    <symbol id="cart" viewBox="0 0 24 24"><path d="M2 3h3l2.4 11.8h11l2.5-8.3H6M9 19h.01m8 0h.01"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".5"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="gpu" viewBox="0 0 24 24"><path d="M2 4v14m0-12h19v10H2m4 0v3h8v-3"/><circle cx="8" cy="11" r="2.4"/><circle cx="16" cy="11" r="2.4"/></symbol>
+    <symbol id="memory" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="1"/><path d="M5 17v2m3-2v2m3-2v2m3-2v2m3-2v2m3-2v2M6 10v3m4-3v3m4-3v3m4-3v3"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 15h16m-12 3h3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 10c-5-8-10 2-2 2m4 0c8-5-2-10-2-2m0 4c5 8 10-2 2-2m-4 0c-8 5 2 10 2 2"/></symbol>
+  </svg>
+  <a class="skip" href="#catalog">Перейти к каталогу</a>
+  <header class="header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="NEXCORE, на главную"><img src="assets/mark.svg" alt="" width="38" height="34"><span>NEXCORE</span></a>
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a><button data-config>Конфигуратор</button><a href="#assembly">О сборке</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" data-search aria-label="Поиск по каталогу"><svg><use href="#search"/></svg></button>
+        <button class="book-btn icon-btn" data-library aria-label="Сохранённые сборки"><svg><use href="#bookmark"/></svg><span class="saved-count" hidden></span></button>
+        <button class="btn header-cta cart-trigger" data-cart aria-label="Открыть корзину"><svg><use href="#cart"/></svg><span>Корзина</span><b id="cart-count">0</b></button>
+        <button class="icon-btn mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Мобильная навигация"><a href="#catalog">Каталог</a><button data-config>Конфигуратор</button><a href="#assembly">О сборке</a></nav>
+  </header>
+  <main>
+    <p class="demo-note">Учебный проект NEXCORE. Цены для примера, заказы не принимаются. Проект не связан с HYPERPC и KSKSHOP.</p>
+    <section class="hero" data-model="phantom" aria-label="Серии компьютеров">
+      <div class="hero-photo"></div>
+      <div class="shell hero-shell">
+        <div class="hero-copy" aria-live="polite">
+          <p class="eyebrow"><i class="slashes"></i><span id="hero-kicker">Игровые компьютеры</span></p>
+          <h1><span>NEXCORE</span><strong id="hero-name">PHANTOM</strong></h1>
+          <p class="hero-description" id="hero-description">GeForce RTX 5070 Ti и Ryzen 7 9800X3D под панорамным стеклом. Сборка для игр в Quad HD.</p>
+        </div>
+        <div class="hero-actions"><button class="btn primary" id="hero-config"><svg><use href="#tune"/></svg>Настроить сборку</button><a class="btn ghost" href="#catalog">Каталог</a></div>
+        <div class="slider">
+          <div class="slide-counter"><span id="current-slide">01</span><b>/</b>03</div>
+          <div class="slide-bars" aria-label="Выбор серии"></div>
+          <div class="slide-arrows"><button class="icon-btn" id="prev" aria-label="Предыдущая серия"><svg><use href="#left"/></svg></button><button class="icon-btn" id="next" aria-label="Следующая серия"><svg><use href="#right"/></svg></button></div>
+        </div>
+      </div>
+    </section>
+    <section class="catalog shell" id="catalog">
+      <nav class="crumbs" id="catalog-crumbs" aria-label="Путь по каталогу" hidden></nav>
+      <div class="section-header"><h2 id="catalog-title" tabindex="-1">Каталог товаров</h2>
+        <div class="filters" role="group" aria-label="Назначение компьютера"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="game" aria-pressed="false">Для игр</button><button data-filter="work" aria-pressed="false">Для работы</button></div>
+      </div>
+      <nav class="category-tiles" id="category-tiles" aria-label="Разделы каталога"></nav>
+      <div class="catalog-tools"><label class="searchbox"><svg aria-hidden="true"><use href="#search"/></svg><input id="search-input" type="search" maxlength="120" placeholder="Поиск по каталогу" aria-label="Поиск товаров"></label>
+        <select id="catalog-sort" aria-label="Сортировка товаров"><option value="featured">Рекомендуемые</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select>
+      </div><p id="catalog-count" role="status"></p>
+      <div class="cards" id="cards"></div>
+      <button class="btn ghost" id="more-products" hidden>Показать ещё</button>
+    </section>
+    <section class="assembly shell" id="assembly">
+      <div class="section-header"><div><p class="eyebrow"><i class="slashes"></i>Конфигуратор</p><h2>Что внутри сборки</h2></div><button class="btn ghost" data-config><svg><use href="#tune"/></svg>Собрать свой ПК</button></div>
+      <div class="assembly-grid">
+        <article><svg><use href="#gpu"/></svg><h3>Графика под монитор</h3><p>Начните с разрешения, в котором играете. Чем больше пикселей в кадре, тем выше нагрузка на видеокарту.</p></article>
+        <article><svg><use href="#cpu"/></svg><h3>Процессор под задачи</h3><p>Для игр важна скорость обработки каждого кадра. Для рендера и монтажа пригодятся дополнительные ядра.</p></article>
+        <article><svg><use href="#memory"/></svg><h3>Память с запасом</h3><p>Выберите объём DDR5 для своих приложений и ёмкость SSD, на котором разместятся игры и проекты.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell foot"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="31" height="28"><span>NEXCORE</span></a><span>Сборки и корзина сохраняются в этом браузере. Список можно скачать в формате TXT.</span><a href="#top">Наверх</a></div></footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="dialog-inner"><div class="dialog-heading"><div><p class="eyebrow"><i class="slashes"></i>NEXCORE</p><h2 id="panel-title"></h2></div><button class="icon-btn close-btn" aria-label="Закрыть окно"><svg><use href="#close"/></svg></button></div><div id="panel-body"></div></div></dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>
